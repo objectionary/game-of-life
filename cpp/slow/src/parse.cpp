@@ -13,6 +13,8 @@ using boost::program_options::variables_map;
 using std::cout;
 using std::stoi;
 
+const int DEFAULT_SIZE = 20;
+
 int Parse::length() const { return numberN; }
 
 int Parse::width() const { return numberM; }
@@ -70,6 +72,9 @@ void Parse::positive() {
 }
 
 vector<pair<int, int>> Parse::rec_cells(int pos, vector<pair<int, int>> rec) {
+  if (vm.count("put") == 0) {
+    return rec;
+  }
   vector<string> strs = vm["put"].as<vector<string>>();
   if (pos == strs.size()) {
     return rec;
@@ -88,7 +93,10 @@ void Parse::cells() {
 
 void Parse::build() {
   positive();
-  const pair<int, int> data = size(vm["size"].as<string>());
+  pair<int, int> data = {DEFAULT_SIZE, DEFAULT_SIZE};
+  if (vm.count("size") > 0) {
+    data = size(vm["size"].as<string>());
+  }
   numberN = data.first;
   numberM = data.second;
   cells();
