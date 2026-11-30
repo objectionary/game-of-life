@@ -26,7 +26,7 @@ jobs:
       - run: sudo bash /tmp/llvm.sh 22
       - run: sudo apt-get install --yes clang-format-22 clang-tidy-22
       - run: sudo apt-get install --yes libboost-all-dev
-      - run: npm install -g eolang@0.37.1
+      - run: npm install -g eolang@0.38.0
       - run: make style
       - run: make fast
       - run: make fast-test
