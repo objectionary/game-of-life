@@ -54,9 +54,17 @@ int main(int ac, char* av[]) {  // NOLINT
     return 0;
   }
 
-  const pair<int, int> parseSize = Parse::get_size(varMap["size"].as<string>());
-  const vector<pair<int, int>> put = Parse::get_alive(
-    varMap["put"].as<vector<string>>(), parseSize.first, parseSize.second);
+  string sizeArg;
+  if (varMap.count("size") > 0) {
+    sizeArg = varMap["size"].as<string>();
+  }
+  vector<string> putArgs;
+  if (varMap.count("put") > 0) {
+    putArgs = varMap["put"].as<vector<string>>();
+  }
+  const pair<int, int> parseSize = Parse::get_size(sizeArg);
+  const vector<pair<int, int>> put =
+    Parse::get_alive(putArgs, parseSize.first, parseSize.second);
 
   Size size = Size(parseSize.first, parseSize.second);
   Field field = Field(size);
