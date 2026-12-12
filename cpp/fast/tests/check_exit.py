@@ -20,6 +20,16 @@ for option, value, message in [
     result = subprocess.run([executable, *arguments], capture_output=True, text=True, timeout=5)
     assert result.returncode != 0, (arguments, result)
     assert message in result.stderr and not result.stdout, (arguments, result)
-for arguments in [defaults, ['--help']]:
+for arguments in [
+    defaults,
+    ['--help'],
+    ['--size', '3x3', '--batch', '0', '--sleep', '0'],
+    ['--put', '1x1', '--batch', '0', '--sleep', '0'],
+]:
     result = subprocess.run([executable, *arguments], capture_output=True, text=True, timeout=5)
     assert result.returncode == 0 and not result.stderr, (arguments, result)
+result = subprocess.run(
+    [executable, '--put', '1x1', '--batch', '0', '--sleep', '0'],
+    capture_output=True, text=True, timeout=5
+)
+assert result.stdout.count('|  ') == 20, result
