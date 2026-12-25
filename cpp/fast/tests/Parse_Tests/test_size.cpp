@@ -4,6 +4,7 @@
 #include <boost/test/unit_test.hpp>
 
 #include "../../include/arg_parse.h"
+#include "../../include/args_valid.h"
 
 BOOST_AUTO_TEST_CASE(test_arg_parse_size) {
   for (int i = 0; i < 10; i++) {
@@ -15,4 +16,9 @@ BOOST_AUTO_TEST_CASE(test_arg_parse_size) {
       BOOST_FAIL("didn't work with n = " << n << " and m = " << m);
     }
   }
+}
+
+BOOST_AUTO_TEST_CASE(test_arg_parse_size_rejects_oversized_dimensions) {
+  BOOST_REQUIRE(!Valid::is_valid("99999999999999999999x3"));
+  BOOST_REQUIRE(!Valid::is_valid("3x99999999999999999999"));
 }
