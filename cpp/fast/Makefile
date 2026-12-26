@@ -26,6 +26,7 @@ test: build $(LIB_OBJECTS) $(TEST_OBJECTS)
 	g++ $(LDFLAGS) $(LIB_OBJECTS) $(TEST_OBJECTS) -lboost_unit_test_framework -lboost_program_options -o fast_test
 	./fast_test --log_level=all
 	python3 tests/check_exit.py
+	python3 tests/check_batch.py
 
 %.o: %.cpp $(HEADERS)
 	g++ $(CPPFLAGS) -c -Iinclude $< -o $@
