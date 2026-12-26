@@ -4,6 +4,7 @@
 #include "../include/args_check.h"
 
 #include <cctype>
+#include <stdexcept>
 #include <string>
 #include <utility>
 
@@ -26,5 +27,11 @@ bool Check::is_d(pair<string, string> const& param) {
       return false;
     }
   }
-  return stoi(param.first) > 0 && stoi(param.second) > 0;
+  try {
+    return stoi(param.first) > 0 && stoi(param.second) > 0;
+  } catch (std::invalid_argument const&) {
+    return false;
+  } catch (std::out_of_range const&) {
+    return false;
+  }
 }

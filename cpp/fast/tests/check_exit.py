@@ -10,6 +10,8 @@ executable = str(Path(__file__).resolve().parents[1] / 'fast_life')
 defaults = ['--size', '3x3', '--put', '1x1', '--batch', '0', '--sleep', '0']
 for option, value, message in [
     ('--size', '0x3', 'Incorrect arguments in size option'),
+    ('--size', '99999999999999999999x3', 'Incorrect arguments in size option'),
+    ('--put', '99999999999999999999x1', 'You entered incorrect arguments in put option'),
     ('--put', '4x1', 'You entered cells out of range'),
     ('--put', 'invalid', 'You entered incorrect arguments in put option'),
     ('--batch', '-1', 'Incorrect batch option value'),
