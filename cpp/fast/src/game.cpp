@@ -29,8 +29,10 @@ Game::Game(Grid grid, Repeats rep, int time) {
     cout << "\033[2J\033[1;1H";
     grid.printGrid();
     cout << "This is iteratrion number " << i << "\n";
-    sleep(time);  // NOLINT(concurrency-mt-unsafe)
-    grid.nextGen();
+    if (i < rep.rep) {
+      sleep(time);  // NOLINT(concurrency-mt-unsafe)
+      grid.nextGen();
+    }
   }
 }
 
