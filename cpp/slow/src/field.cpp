@@ -71,14 +71,17 @@ void Field::rec_line_print(Int depth) {
 }
 
 void Field::rec_grid_print(Int lhs, Int rhs) {
-  const Int value = static_cast<int>(grid.size());
-  if (Or(Bool(Less(Int(value), lhs).get()), Eq(Int(value), lhs).get())
+  const Int rows = static_cast<int>(grid.size());
+  if (Or(Bool(Less(Int(rows), lhs).get()), Eq(Int(rows), lhs).get())
         .get()
         .get()) {
     return;
   }
 
-  if (Or(Less(Int(value), rhs).get(), Eq(Int(value), rhs).get()).get().get()) {
+  const Int columns = static_cast<int>(grid[lhs.get()].size());
+  if (Or(Less(Int(columns), rhs).get(), Eq(Int(columns), rhs).get())
+        .get()
+        .get()) {
     cout << " |\n";
     rec_grid_print(Int(Add(lhs, Int(1)).get()), Int(0));
     return;
