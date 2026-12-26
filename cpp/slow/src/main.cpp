@@ -31,10 +31,10 @@ void sleep(int value) {
 }
 
 void rec(Int depth, Int max, Bool flag, Field cur, Parse parse) {
-  cout << "\033[2J\033[1;1H";
   if (Less(max, depth).get()) {
     return;
   }
+  cout << "\033[2J\033[1;1H";
   cur.print();
   const Field next = cur.live();
   if (flag.get()) {
