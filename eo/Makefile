@@ -17,6 +17,7 @@ test:
 	$(EO) test --heap 2G
 	bash tests/put.sh $(EO) --alone
 	bash tests/cycle.sh $(EO) --alone
+	bash tests/size.sh $(EO) --alone
 
 clean:
 	rm -rf .eoc/

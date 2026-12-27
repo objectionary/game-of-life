@@ -22,6 +22,12 @@
 
   [^] > dims
     if. > @
+      and.
+        (raw.at 0).gt 0
+        (raw.at 1).gt 0
+      raw
+      T "Grid dimensions must be positive"
+    if. > raw
       pos.lt 0
       * 3 3
       "%dx%d".scanf (^.args.at (pos.plus 1))
@@ -81,6 +87,34 @@
     eq. > @
       (parse (* "size" "4x5")).cols
       5
+
+  (parse (* "size" "0x3")).rows.eq 0 --> stops-on-zero-size-row
+
+  (parse (* "size" "3x0")).cols.eq 0 --> stops-on-zero-size-column
+
+  (parse (* "size" "-1x3")).rows.eq -1 --> stops-on-negative-size-row
+
+  (parse (* "size" "3x-1")).cols.eq -1 --> stops-on-negative-size-column
+
+  [] +> accepts-single-row
+    eq. > @
+      (parse (* "size" "1x1")).rows
+      1
+
+  [] +> accepts-single-column
+    eq. > @
+      (parse (* "size" "1x1")).cols
+      1
+
+  [] +> defaults-to-three-rows
+    eq. > @
+      (parse *).rows
+      3
+
+  [] +> defaults-to-three-columns
+    eq. > @
+      (parse *).cols
+      3
 
   [] +> reads-cycle-count
     eq. > @
