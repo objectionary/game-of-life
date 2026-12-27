@@ -1,4 +1,4 @@
-# A single cell that knows only its own alive-or-dead state and the
+# Single cell that knows only its own alive-or-dead state and the
 # rule that turns a neighbour count into its next-generation state.
 
 +architect yegor256@gmail.com
@@ -22,12 +22,12 @@
         ^.state.not
         cnt.eq 3
 
-  [] +> survives-with-two-neighbours
+  [] +> can-survive-with-two-neighbours
     (cell true).live 2 > @
 
-  [] +> dies-with-one-neighbour
+  [] +> can-die-with-one-neighbour
     not. > @
       (cell true).live 1
 
-  [] +> born-with-three-neighbours
+  [] +> can-be-born-with-three-neighbours
     (cell false).live 3 > @

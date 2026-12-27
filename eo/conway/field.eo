@@ -1,4 +1,4 @@
-# A rectangular grid of cells, stored row by row as a flat tuple of
+# Rectangular grid of cells, stored row by row as a flat tuple of
 # boolean states, that can count neighbours, evolve and print itself.
 
 +architect yegor256@gmail.com
@@ -10,12 +10,6 @@
 
 [cells m n] > field
   cells > @
-
-  [^ a b] > idiv
-    (a.div b).floor > @
-
-  [^ a b] > imod
-    a.minus ((^.idiv a b).times b) > @
 
   [^ row col] > at
     if. > @
@@ -51,16 +45,47 @@
     ^.imod i ^.m > col
     ^.idiv i ^.m > row
 
-  [^ id acc] > evolve
+  [^ id acc] >> evolve
     if. > @
       id.lt ^.cells.length
       ^.evolve (id.plus 1) (acc.with ((Q.conway.cell (^.cells.at id)).live (^.count id)))
       acc
 
+  [^ a b] >> idiv
+    (a.div b).floor > @
+
+  [^ a b] >> imod
+    a.minus ((^.idiv a b).times b) > @
+
   [^] > live
     Q.conway.field (^.evolve 0 *) ^.m ^.n > @
 
-  [^ row col state id acc] > replaced
+  [^] > print
+    ^.print-from 0 > @
+
+  [^ id] >> print-from
+    if. > @
+      id.lt ^.cells.length
+      seq *
+        Q.stdout
+          "%s%s".printf
+            * (glyph (^.cells.at id)) (sep (^.imod id ^.m))
+        ^.print-from (id.plus 1)
+      true
+
+    [^ state] >> glyph
+      if. > @
+        state
+        "o"
+        "."
+
+    [^ rem] >> sep
+      if. > @
+        rem.eq (^.^.m.minus 1)
+        "\n"
+        " "
+
+  [^ row col state id acc] >> replaced
     if. > @
       id.lt ^.cells.length
       ^.replaced row col state (id.plus 1) (acc.with (if. (id.eq ((row.times ^.m).plus col)) state (^.cells.at id)))
@@ -69,37 +94,25 @@
   [^ row col state] > with
     Q.conway.field (^.replaced row col state 0 *) ^.m ^.n > @
 
-  [^ state] > glyph
-    if. > @
-      state
-      "o"
-      "."
-
-  [^ rem] > sep
-    if. > @
-      rem.eq (^.m.minus 1)
-      "\n"
-      " "
-
-  [^ id] > printFrom
-    if. > @
-      id.lt ^.cells.length
-      seq *
-        Q.stdout
-          "%s%s".printf
-            * (^.glyph (^.cells.at id)) (^.sep (^.imod id ^.m))
-        ^.printFrom (id.plus 1)
-      true
-
-  [^] > print
-    ^.printFrom 0 > @
-
-  [] +> counts-single-alive-cell
+  [] +> can-count-single-alive-cell
     eq. > @
       (field (* true) 1 1).at 0 0
       1
 
-  [] +> counts-one-neighbour
+  [] +> can-count-one-neighbour
     eq. > @
       (field (* false true false) 3 1).count 0
+      1
+
+  [] +> can-kill-lonely-cell
+    eq. > @
+      (field (* false true false) 3 1).live.at 0 1
+      0
+
+  [] +> can-print-single-cell
+    (field (* true) 1 1).print > @
+
+  [] +> can-revive-cell-in-place
+    eq. > @
+      ((field (* false false false) 3 1).with 0 2 true).at 0 2
       1

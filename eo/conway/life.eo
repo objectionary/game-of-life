@@ -10,24 +10,26 @@
 
 [args] > life
   run 0 parsed.cycle (populate (blank parsed.rows parsed.cols) 0) > @
-  Q.conway.parse args > parsed
 
-  [^ rows cols] > blank
+  [^ rows cols] >> blank
     Q.conway.field (^.dead (rows.times cols) *) cols rows > @
 
-  [^ n acc] > dead
+  [^ n acc] >> dead
     if. > @
       n.eq 0
       acc
       ^.dead (n.minus 1) (acc.with false)
 
-  [^ fld idx] > populate
+  [^] >> parsed
+    Q.conway.parse ^.args > @
+
+  [^ fld idx] >> populate
     if. > @
       idx.lt ^.parsed.puts.length
       ^.populate (fld.with ((^.parsed.puts.at idx).at 0) ((^.parsed.puts.at idx).at 1) true) (idx.plus 1)
       fld
 
-  [^ id max fld] > run
+  [^ id max fld] >> run
     if. > @
       id.lt max
       seq *
@@ -36,5 +38,5 @@
         ^.run (id.plus 1) max fld.live
       true
 
-  [] +> runs-with-zero-cycles
+  [] +> can-run-with-zero-cycles
     life (* "cycle" "0") > @
