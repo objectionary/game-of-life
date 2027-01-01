@@ -11,31 +11,6 @@
 [args] > parse
   args > @
 
-  [^ key id] > keyPos
-    if. > @
-      id.lt ^.args.length
-      if.
-        (^.args.at id).eq key
-        id
-        ^.keyPos key (id.plus 1)
-      -1
-
-  [^] > dims
-    if. > @
-      and.
-        (raw.at 0).gt 0
-        (raw.at 1).gt 0
-      raw
-      T "Grid dimensions must be positive"
-    if. > raw
-      pos.lt 0
-      * 3 3
-      "%dx%d".scanf (^.args.at (pos.plus 1))
-    ^.keyPos "size" 0 > pos
-
-  [^] > rows
-    ^.dims.at 0 > @
-
   [^] > cols
     ^.dims.at 1 > @
 
@@ -47,8 +22,30 @@
         count.lt 0
         T "Cycle count must be non-negative"
         count
-    ^.keyPos "cycle" 0 > pos
     ("%d".scanf (^.args.at (pos.plus 1))).at 0 > count
+    ^.key-pos "cycle" 0 > pos
+
+  [^] >> dims
+    if. > @
+      and.
+        (raw.at 0).gt 0
+        (raw.at 1).gt 0
+      raw
+      T "Grid dimensions must be positive"
+    ^.key-pos "size" 0 > pos
+    if. > raw
+      pos.lt 0
+      * 3 3
+      "%dx%d".scanf (^.args.at (pos.plus 1))
+
+  [^ key id] >> key-pos
+    if. > @
+      id.lt ^.args.length
+      if.
+        (^.args.at id).eq key
+        id
+        ^.key-pos key (id.plus 1)
+      -1
 
   [^ text] > pair
     if. > @
@@ -63,27 +60,30 @@
       T "Put coordinate is outside the grid"
     "%dx%d".scanf text > raw
 
-  [^ id acc] > putsFrom
+  [^] > puts
+    ^.puts-from 0 * > @
+
+  [^ id acc] >> puts-from
     if. > @
       id.lt ^.args.length
       if.
         (^.args.at id).eq "put"
         if.
           (id.plus 1).lt ^.args.length
-          ^.putsFrom (id.plus 2) (acc.with (^.pair (^.args.at (id.plus 1))))
+          ^.puts-from (id.plus 2) (acc.with (^.pair (^.args.at (id.plus 1))))
           T "Option 'put' requires a coordinate"
-        ^.putsFrom (id.plus 1) acc
+        ^.puts-from (id.plus 1) acc
       acc
 
-  [^] > puts
-    ^.putsFrom 0 * > @
+  [^] > rows
+    ^.dims.at 0 > @
 
-  [] +> reads-rows-from-size
+  [] +> can-read-rows-from-size
     eq. > @
       (parse (* "size" "4x5")).rows
       4
 
-  [] +> reads-cols-from-size
+  [] +> can-read-cols-from-size
     eq. > @
       (parse (* "size" "4x5")).cols
       5
@@ -106,22 +106,22 @@
       (parse (* "size" "1x1")).cols
       1
 
-  [] +> defaults-to-three-rows
+  [] +> can-default-to-three-rows
     eq. > @
       (parse *).rows
       3
 
-  [] +> defaults-to-three-columns
+  [] +> can-default-to-three-columns
     eq. > @
       (parse *).cols
       3
 
-  [] +> reads-cycle-count
+  [] +> can-read-cycle-count
     eq. > @
       (parse (* "cycle" "7")).cycle
       7
 
-  [] +> converts-put-to-zero-based
+  [] +> can-convert-put-to-zero-based
     eq. > @
       ((parse (* "put" "2x3")).puts.at 0).at 0
       1
@@ -155,7 +155,7 @@
       ((parse *).pair "3x3").at 1
       2
 
-  [] +> reads-multiple-puts
+  [] +> can-read-multiple-puts
     eq. > @
       ((parse (* "put" "1x1" "put" "2x3")).puts.at 1).at 1
       2
@@ -165,7 +165,7 @@
       (parse (* "cycle" "0")).cycle
       0
 
-  [] +> defaults-to-ten-cycles
+  [] +> can-default-to-ten-cycles
     eq. > @
       (parse *).cycle
       10
